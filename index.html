@@ -1,74 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hasan Talha Tetik - Ana Sayfa</title>
-    <link rel="stylesheet" type="text/css" href="css.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@300;400;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09000f">
+  <meta name="description" content="HasanTalhaTetik. Windows XP tarzı Matrix masaüstü ve terminal simülasyonu.">
+  <title>Hasan Talha Tetik</title>
+  <link rel="stylesheet" href="css.css">
 </head>
-<body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <h1 class="logo">HASAN TALHA TETIK</h1>
-            <ul class="nav-menu">
-                <li><a href="index.html" class="nav-link active">Ana Sayfa</a></li>
-                <li><a href="dosyalar.html" class="nav-link">Dosyalar</a></li>
-            </ul>
-        </div>
-    </nav>
+<body class="chaos-mode">
+  <main id="top">
+    <section class="scene" aria-label="HasanTalhaTetik shitpost sahnesi">
+      <div class="scene-bg" aria-hidden="true">
+        <video class="background-video" autoplay muted loop playsinline poster="assets/neon-throne-room.png" preload="auto">
+          <source src="assets/background.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+      <div class="scanlines" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h2 class="hero-title">Merhaba!</h2>
-                <h3 class="hero-subtitle">Ben Hasan!</h3>
-                <p class="hero-description">Hoş geldiniz! Sitemi keşfetmeye başlayın.</p>
-                <a href="dosyalar.html" class="btn-primary">Dosyaları Gör</a>
-            </div>
-            
-            <!-- Interactive Image -->
-            <div class="hero-image">
-                <img src="HASO.png" alt="Hasan" class="profile-img" id="hasoImage">
-                <audio id="hasoAudio" src="ördek.mp3"></audio>
-            </div>
+      <div class="main-title">
+        <h1>HASAN TALHA TETIK</h1>
+      </div>
+
+      <div class="old-window warning-window">
+        <div class="window-bar"><b>INTERNET EXPLORER</b><button class="window-close" type="button" aria-label="Pencereyi kapat">X</button></div>
+        <div class="warning-content"><strong>FATAL ERROR</strong><p>Your last brain cell has stopped responding.</p><p>Windows is attempting an extremely optimistic recovery.</p></div>
+      </div>
+
+      <section class="bottom-console" aria-label="Linux terminal">
+        <div class="terminal-heading">
+          <span class="terminal-live-dot" aria-hidden="true"></span>
+          <span>TERMINAL // LOCAL SESSION</span>
+          <span id="consoleText" class="terminal-session-status">READY</span>
         </div>
+        <form id="terminalForm" class="terminal-input-row" autocomplete="off">
+          <label class="console-prompt" for="terminalCommand">hasan@matrix:~$</label>
+          <input id="terminalCommand" name="command" type="text" placeholder="komut gir..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal komutu">
+          <button class="terminal-run" type="submit" aria-label="Komutu çalıştır">↵</button>
+        </form>
+        <div id="terminalOutput" class="terminal-output" aria-live="polite">session initialized.</div>
+      </section>
+
+      <div id="filesBackdrop" class="files-backdrop" hidden>
+        <section id="filesWindow" class="files-window" role="dialog" aria-modal="true" aria-labelledby="filesTitle">
+          <div class="files-titlebar">
+            <div><span class="files-app-icon">📁</span><b id="filesTitle">Dosyalar</b><span class="files-title-path">/home/hasan/Dosyalar</span></div>
+            <button id="closeFiles" class="window-close" type="button" aria-label="Dosyalar penceresini kapat">X</button>
+          </div>
+          <div class="xp-menubar"><span>Dosya</span><span>Düzen</span><span>Görünüm</span><span>Sık Kullanılanlar</span><span>Araçlar</span><span>Yardım</span></div>
+          <div class="files-toolbar">
+            <button id="filesBack" type="button" title="Geri">◀ Geri</button>
+            <button id="filesForward" type="button" title="İleri" disabled>▶</button>
+            <button id="filesUp" type="button" title="Üst klasör">⬆</button>
+            <span class="xp-toolbar-divider"></span>
+            <button id="filesHome" type="button" title="Dosyalar">📁 Dosyalar</button>
+            <span class="xp-toolbar-spacer"></span>
+            <button type="button" id="filesSearch" title="Ara">🔎 Ara</button>
+            <button type="button" class="xp-view-button" title="Görünümler">▦</button>
+          </div>
+          <div class="xp-address-row"><span>Adres</span><div class="xp-address-box"><span>📁</span><span id="filesAddress">C:\Documents and Settings\Hasan\Dosyalar</span><span class="xp-address-drop">▼</span></div><button type="button" id="filesGo">Git</button></div>
+          <div class="files-content">
+            <aside class="files-sidebar" aria-label="Klasör görevleri">
+              <div class="xp-task-card"><b>Dosya ve Klasör Görevleri</b><span>▸ Yeni klasör oluştur</span><span>▸ Bu klasörü paylaş</span><span>▸ Bu klasörü yayımla</span></div>
+              <div class="xp-task-card xp-other-places"><b>Diğer Konumlar</b><span>▣ Masaüstü</span><span>▤ Belgelerim</span><span>▧ Bilgisayarım</span><span>🌐 Ağ Bağlantılarım</span></div>
+              <div class="xp-task-card xp-details"><b>Ayrıntılar</b><span id="filesSideDetails">Dosyalar klasörü</span></div>
+            </aside>
+            <div class="files-list-wrap">
+              <div class="files-list-heading"><span>Adı</span><span>Türü</span><span>Boyut</span></div>
+              <div id="filesList" class="files-list">
+                <button class="file-row folder-row" type="button" data-open-folder="assets"><span class="file-name"><span class="file-icon">📁</span> assets</span><span>Dosya klasörü</span><span>—</span></button>
+                <button class="file-row folder-row" type="button" data-open-folder="school"><span class="file-name"><span class="file-icon">📁</span> Dersler ve Ödevler</span><span>Dosya klasörü</span><span>—</span></button>
+                <button class="file-row folder-row" type="button" data-open-folder="projects"><span class="file-name"><span class="file-icon">📁</span> Projeler</span><span>Dosya klasörü</span><span>—</span></button>
+                <div class="file-row"><span class="file-name"><span class="file-icon xp-html-icon">🌐</span> index.html</span><span>HTML belgesi</span><span>6,8 KB</span></div>
+                <div class="file-row"><span class="file-name"><span class="file-icon xp-css-icon">🎨</span> css.css</span><span>CSS dosyası</span><span>38,8 KB</span></div>
+                <div class="file-row"><span class="file-name"><span class="file-icon xp-js-icon">JS</span> js.js</span><span>JavaScript dosyası</span><span>21,7 KB</span></div>
+                <div class="file-row"><span class="file-name"><span class="file-icon">📄</span> README.txt</span><span>Metin belgesi</span><span>1,9 KB</span></div>
+              </div>
+            </div>
+          </div>
+          <div id="filesStatus" class="files-status"><span>7 nesne</span><span>Dosyalar</span></div>
+        </section>
+      </div>
+
+      <div class="corner-stamp">100% UNFILTERED<br>0% FUNCTIONAL</div>
+      <div id="popupLayer" class="popup-layer" aria-live="polite"></div>
+      <div id="eventLayer" class="event-layer" aria-live="assertive"></div>
+      <section id="shutdownScreen" class="shutdown-screen" hidden aria-live="assertive">
+        <div class="shutdown-card"><div class="shutdown-mark">Microsoft <b>Windows</b> <strong>XP</strong></div><p class="shutdown-kicker">BİLGİSAYAR KAPATILIYOR</p><h2>Windows kapatılıyor...</h2><p id="shutdownMessage">Lütfen bilgisayarınızı kapatmayın. Zaten kapatıyoruz.</p><div class="shutdown-progress"><span></span></div><button id="restartSession" type="button">YENİDEN BAŞLAT</button></div>
+      </section>
     </section>
-
-    <!-- Video Section -->
-    <section class="video-section">
-        <div class="container">
-            <h2 class="section-title">Video</h2>
-            <div class="video-wrapper">
-                <video id="video" class="responsive-video" controls>
-                    <source src="deve.mp4" type="video/mp4">
-                    Tarayıcınız video etiketini desteklemiyor.
-                </video>
-                <div class="video-controls">
-                    <button id="playBtn" class="btn-control">▶ Oynat</button>
-                    <button id="pauseBtn" class="btn-control">⏸ Duraklat</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Snow Effect Container -->
-    <div id="snow-container"></div>
-
-    <!-- Nyan Cat -->
-    <div class="nyan-cat">
-        <img src="nyan-cat.gif" alt="Nyan Cat">
-    </div>
-
-    <!-- Fireworks Container -->
-    <div id="fireworks-container"></div>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.1.0/dist/fireworks.umd.js"></script>
-    <script src="js.js"></script>
+  </main>
+  <script src="js.js"></script>
+  <div class="crt-overlay" aria-hidden="true"></div>
 </body>
 </html>
