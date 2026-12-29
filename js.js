@@ -96,74 +96,44 @@
   const explorerFolders = {
     root: {
       label: 'Dosyalar', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar',
-      details: 'Dersler, ödevler ve önceki projeler arşivlendi.', parent: null,
-      folders: [
-        ['assets', 'assets'],
-        ['school', 'Dersler ve Ödevler'],
-        ['projects', 'Projeler']
-      ],
+      details: 'Depodaki mevcut dosyalar. Olmayan eski dosyalar listelenmez.', parent: null,
+      folders: [['assets', 'assets'], ['projects', 'Projeler']],
       files: [
-        ['index.html', 'HTML belgesi', '6,8 KB', '🌐', 'index.html'],
-        ['css.css', 'CSS dosyası', '38,8 KB', '🎨', 'css.css'],
-        ['js.js', 'JavaScript dosyası', '21,7 KB', 'JS', 'js.js'],
-        ['README.txt', 'Metin belgesi', '1,9 KB', '📄', 'README.txt']
+        ['index.html', 'HTML belgesi', '7,1 KB', '🌐', 'index.html'],
+        ['css.css', 'CSS dosyası', '39 KB', '🎨', 'css.css'],
+        ['js.js', 'JavaScript dosyası', '26,7 KB', 'JS', 'js.js'],
+        ['README.txt', 'Metin belgesi', '747 B', '📄', 'README.txt']
       ]
     },
     assets: {
       label: 'assets', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\assets',
-      details: 'Sitenin görsel ve video varlıkları.', parent: 'root',
+      details: 'Depoda bulunan arka plan video ve görseli.', parent: 'root',
       files: [
         ['background.mp4', 'Video dosyası', '9,9 MB', '🎞️', 'assets/background.mp4'],
         ['neon-throne-room.png', 'PNG görseli', '2,7 MB', '🖼️', 'assets/neon-throne-room.png']
       ]
     },
-    school: {
-      label: 'Dersler ve Ödevler', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\Dersler ve Ödevler',
-      details: 'Önceden yüklenen ders ve uygulama çalışmaları.', parent: 'root',
-      folders: [['networking', 'Ağ ve Bilişim']]
-    },
-    networking: {
-      label: 'Ağ ve Bilişim', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\Dersler ve Ödevler\\Ağ ve Bilişim',
-      details: 'Packet Tracer uygulama dosyası.', parent: 'school',
-      files: [
-        ['Use the ping Command - solved.pka', 'Packet Tracer etkinliği', '672 KB', '📦', 'assets/files/school/networking/Use the ping Command - solved.pka']
-      ]
-    },
     projects: {
       label: 'Projeler', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\Projeler',
-      details: 'Matematik, edebiyat ve yazılım projeleri.', parent: 'root',
-      folders: [
-        ['mathematics', 'Matematik Araştırmaları'],
-        ['literature', 'Edebiyat Çalışmaları'],
-        ['software', 'Yazılım Projeleri']
-      ]
+      details: 'Depoda gerçekten bulunan çalışma dosyaları.', parent: 'root',
+      folders: [['mathematics', 'Matematik Araştırmaları'], ['literature', 'Edebiyat Çalışmaları']]
     },
     mathematics: {
       label: 'Matematik Araştırmaları', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\Projeler\\Matematik Araştırmaları',
-      details: 'PDF raporları, LaTeX kaynakları ve gönderim paketi.', parent: 'projects',
+      details: 'Depoda bulunan matematik PDF dosyası.', parent: 'projects',
       files: [
-        ['ikiz_asal_teoremi_guncel.pdf', 'PDF belgesi', '452 KB', '📕', 'assets/files/projects/mathematics/ikiz_asal_teoremi_guncel.pdf'],
-        ['ikiz_asal_teoremi_guncel.tex', 'LaTeX kaynak dosyası', '38 KB', '📄', 'assets/files/projects/mathematics/ikiz_asal_teoremi_guncel.tex'],
-        ['hermit_hurwitz_q8_torsor_son.pdf', 'PDF belgesi', '438 KB', '📕', 'assets/files/projects/mathematics/hermit_hurwitz_q8_torsor_son.pdf'],
-        ['hermit_hurwitz_q8_torsor_son.tex', 'LaTeX kaynak dosyası', '39 KB', '📄', 'assets/files/projects/mathematics/hermit_hurwitz_q8_torsor_son.tex'],
-        ['hermit_hurwitz_q8_submission_son.zip', 'ZIP arşivi', '460 KB', '📦', 'assets/files/projects/mathematics/hermit_hurwitz_q8_submission_son.zip']
+        ['hermit_hurwitz_q8_torsor_son.pdf', 'PDF belgesi', '438 KB', '📕', 'files/projects/mathematics/hermit_hurwitz_q8_torsor_son.pdf']
       ]
     },
     literature: {
       label: 'Edebiyat Çalışmaları', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\Projeler\\Edebiyat Çalışmaları',
-      details: 'Roman son prova dosyası ve editör raporu.', parent: 'projects',
+      details: 'Depoda bulunan edebiyat ve tarih belgeleri.', parent: 'projects',
       files: [
-        ['Kulun-Ikinci-Nushasi-Son-Prova.pdf', 'PDF belgesi', '1,1 MB', '📕', 'assets/files/projects/literature/Kulun-Ikinci-Nushasi-Son-Prova.pdf'],
-        ['Kulun-Ikinci-Nushasi-Son-Prova.docx', 'Word belgesi', '165 KB', '📘', 'assets/files/projects/literature/Kulun-Ikinci-Nushasi-Son-Prova.docx'],
-        ['Kulun-Ikinci-Nushasi-Editor-Raporu.pdf', 'PDF belgesi', '175 KB', '📕', 'assets/files/projects/literature/Kulun-Ikinci-Nushasi-Editor-Raporu.pdf'],
-        ['Kulun-Ikinci-Nushasi-Editor-Raporu.docx', 'Word belgesi', '49 KB', '📘', 'assets/files/projects/literature/Kulun-Ikinci-Nushasi-Editor-Raporu.docx']
-      ]
-    },
-    software: {
-      label: 'Yazılım Projeleri', path: 'C:\\Documents and Settings\\Hasan\\Dosyalar\\Projeler\\Yazılım Projeleri',
-      details: 'Windows için derlenmiş Dolmuş Yönetim uygulama paketi.', parent: 'projects',
-      files: [
-        ['DolmusYonetim-Windows.zip', 'ZIP uygulama paketi', '3,8 MB', '📦', 'assets/files/projects/software/DolmusYonetim-Windows.zip']
+        ['Bir Çocuğun İstanbul Hatıraları 1901-1913.pptx', 'PowerPoint sunusu', '7,2 MB', '📊', 'files/projects/literature/Bir%20%C3%87ocu%C4%9Fun%20%C4%B0stanbul%20Hat%C4%B1ralar%C4%B1%201901-1913.pptx'],
+        ['Josephus Antik Yahudiler 1-2.pdf', 'PDF belgesi', '514 KB', '📕', 'files/projects/literature/Josephus%20Antik%20Yahudiler%201-2.pdf'],
+        ['Manes-Lemures-Camenae.docx', 'Word belgesi', '8,2 KB', '📘', 'files/projects/literature/Manes-Lemures-Camenae.docx'],
+        ['Thomas Hobbes.pdf', 'PDF belgesi', '258 KB', '📕', 'files/projects/literature/Thomas%20Hobbes.pdf'],
+        ['Yeni kula_merged.pdf', 'PDF belgesi', '6,5 MB', '📕', 'files/projects/literature/Yeni%20kula_merged.pdf']
       ]
     }
   };
