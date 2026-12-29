@@ -1,147 +1,29 @@
-// ===== SNOW EFFECT =====
-function createSnowEffect() {
-    const snowContainer = document.getElementById('snow-container');
-    if (!snowContainer) return;
-
-    const snowflakeCount = 50;
-
-    for (let i = 0; i < snowflakeCount; i++) {
-        const snowflake = document.createElement('div');
-        snowflake.classList.add('snowflake');
-        
-        const size = Math.random() * 10 + 5 + 'px';
-        snowflake.style.width = size;
-        snowflake.style.height = size;
-        snowflake.style.left = Math.random() * 100 + 'vw';
-        snowflake.style.animationDuration = Math.random() * 5 + 5 + 's';
-        snowflake.style.animationDelay = Math.random() * 5 + 's';
-        
-        snowContainer.appendChild(snowflake);
-    }
-}
-
-// ===== FIREWORKS EFFECT =====
-function initFireworks() {
-    const container = document.getElementById('fireworks-container');
-    if (!container || typeof Fireworks === 'undefined') return;
-
-    const fireworks = new Fireworks(container, {
-        speed: 2,
-        acceleration: 1.05,
-        friction: 0.97,
-        gravity: 1.5,
-        particles: 50,
-        trace: 3,
-        explosion: 5,
-        autoresize: true,
-        brightness: { min: 50, max: 80 },
-        boundaries: { 
-            x: 50, 
-            y: 50, 
-            width: window.innerWidth - 100, 
-            height: window.innerHeight - 100 
-        },
-    });
-
-    fireworks.start();
-
-    // Trigger fireworks every 5 seconds
-    setInterval(() => {
-        const x = Math.random() * window.innerWidth;
-        const y = Math.random() * window.innerHeight / 2; // Upper half of screen
-        fireworks.trigger(x, y);
-    }, 5000);
-}
-
-// ===== VIDEO CONTROLS =====
-function setupVideoControls() {
-    const video = document.getElementById('video');
-    const playBtn = document.getElementById('playBtn');
-    const pauseBtn = document.getElementById('pauseBtn');
-
-    if (video && playBtn) {
-        playBtn.addEventListener('click', () => {
-            video.play();
-        });
-    }
-
-    if (video && pauseBtn) {
-        pauseBtn.addEventListener('click', () => {
-            video.pause();
-        });
-    }
-}
-
-// ===== INTERACTIVE IMAGE WITH AUDIO =====
-function setupInteractiveImage() {
-    const hasoImage = document.getElementById('hasoImage');
-    const hasoAudio = document.getElementById('hasoAudio');
-
-    if (hasoImage && hasoAudio) {
-        hasoImage.addEventListener('click', () => {
-            hasoAudio.currentTime = 0;
-            hasoAudio.play();
-            
-            // Add animation effect
-            hasoImage.style.transform = 'scale(1.1) rotate(5deg)';
-            setTimeout(() => {
-                hasoImage.style.transform = 'scale(1) rotate(0deg)';
-            }, 300);
-        });
-    }
-}
-
-// ===== SMOOTH SCROLL =====
-function setupSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-}
-
-// ===== INITIALIZE ALL EFFECTS ON PAGE LOAD =====
-document.addEventListener('DOMContentLoaded', () => {
-    createSnowEffect();
-    initFireworks();
-    setupVideoControls();
-    setupInteractiveImage();
-    setupSmoothScroll();
-
-    // Add fade-in animation to elements
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    });
-
-    document.querySelectorAll('.file-card, .hero-content, .video-wrapper').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-});
-
-// ===== MOBILE MENU TOGGLE (Optional Enhancement) =====
-function setupMobileMenu() {
-    const navMenu = document.querySelector('.nav-menu');
-    const logo = document.querySelector('.logo');
-
-    if (window.innerWidth <= 768 && navMenu) {
-        // Add mobile menu toggle button if needed
-        // This can be enhanced further for better mobile UX
-    }
-}
-
-window.addEventListener('resize', setupMobileMenu);
+(()=>{
+const $=s=>document.querySelector(s),out=$('#terminalOutput'),status=$('#consoleText'),input=$('#terminalCommand'),files=$('#filesBackdrop'),list=$('#filesList'),title=$('#filesTitle'),addr=$('#filesAddress'),side=$('#filesSideDetails'),stat=$('#filesStatus'),layer=$('#popupLayer'),events=$('#eventLayer');
+const say=(s,t='READY')=>{if(out)out.textContent=s;if(status)status.textContent=t};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let okays=0,cascade=false,folder='root',stack=['root'],pos=0,timer=0;
+const data={
+root:{label:'Dosyalar',path:'C:\\Documents and Settings\\Hasan\\Dosyalar',detail:'Bu depoda bulunan site dosyaları ve belgeler.',parent:null,folders:[['school','Dersler ve Ödevler'],['projects','Projeler'],['media','Görseller ve Medya']],files:['index.html','css.css','js.js','deve.mp4']},
+school:{label:'Dersler ve Ödevler',path:'C:\\Documents and Settings\\Hasan\\Dosyalar\\Dersler ve Ödevler',detail:'Depoda bulunan sunumlar, ders belgeleri ve PDF dosyaları.',parent:'root',folders:[],files:['Bir Çocuğun İstanbul Hatıraları 1901-1913.pptx','main (4).pdf','Manes-Lemures-Camenae.docx','Josephus Antik Yahudiler 1-2.pdf','Josephus Antik Yahudiler 1-2.docx','Thomas Hobbes.pdf','Yeni kula_merged.pdf']},
+projects:{label:'Projeler',path:'C:\\Documents and Settings\\Hasan\\Dosyalar\\Projeler',detail:'Depoda bulunan yazılım ve sunum paketleri.',parent:'root',folders:[],files:['DolmusYonetim.exe','DolmusYonetim(2).exe','hasan.pptx']},
+media:{label:'Görseller ve Medya',path:'C:\\Documents and Settings\\Hasan\\Dosyalar\\Görseller ve Medya',detail:'Web sitesinde kullanılan görsel ve ses dosyaları.',parent:'root',folders:[],files:['HASO.png','Adsız.jpg','Adsız2.png','Adsız3.png','adsız.png','nyan-cat.gif','ördek.mp3']}
+};
+function render(k){folder=data[k]?k:'root';const d=data[folder];title.textContent=d.label;addr.textContent=d.path;side.textContent=d.detail;const dirs=d.folders.map(([id,n])=>`<button class="file-row folder-row" data-open-folder="${esc(id)}" type="button"><span class="file-name"><span class="file-icon">📁</span>${esc(n)}</span><span>Dosya klasörü</span><span>—</span></button>`).join('');const rows=d.files.map(n=>`<a class="file-row file-download" href="${esc(encodeURI(n))}" download><span class="file-name"><span class="file-icon">📄</span>${esc(n)}</span><span>${esc(n.split('.').pop().toUpperCase())} dosyası</span><span>—</span></a>`).join('');list.innerHTML=dirs+rows;stat.innerHTML=`<span>${d.folders.length+d.files.length} nesne</span><span>${d.label}</span>`;$('#filesBack').disabled=pos===0;$('#filesForward').disabled=pos===stack.length-1;$('#filesUp').disabled=!d.parent}
+function go(k){if(!data[k])return;stack=stack.slice(0,pos+1);stack.push(k);pos++;render(k)}
+function openFiles(){stack=['root'];pos=0;render('root');files.hidden=false;say('Windows Explorer açıldı: C:\\Documents and Settings\\Hasan\\Dosyalar','EXPLORER OPEN');$('#closeFiles').focus()}
+function closeFiles(){files.hidden=true;input.focus();status.textContent='READY'}
+$('#closeFiles').onclick=closeFiles;$('#filesHome').onclick=()=>{stack=['root'];pos=0;render('root')};$('#filesBack').onclick=()=>{if(pos>0)render(stack[--pos])};$('#filesForward').onclick=()=>{if(pos<stack.length-1)render(stack[++pos])};$('#filesUp').onclick=()=>{const p=data[folder].parent;if(p)go(p)};$('#filesGo').onclick=()=>say('Adres açıldı: '+addr.textContent,'EXPLORER');$('#filesSearch').onclick=()=>say('Arama sihirbazı: 404 sonuç. Aradığın dosya da tatilde.','SEARCH // 0 RESULTS');list.onclick=e=>{const b=e.target.closest('[data-open-folder]');if(b)go(b.dataset.openFolder)};files.onclick=e=>{if(e.target===files)closeFiles()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!files.hidden)closeFiles()});
+const popupTexts=[['SYSTEM WARNING','Windows son beyin hücresini yeniden başlatmak istiyor.'],['WINDOWS 98','A critical amount of nonsense has been detected.'],['SECURITY ALERT','Your browser has 47 tabs open. None of them are useful.'],['PRINTER ERROR','Yazıcı belge yerine kendi biyografisini bastı.'],['FATAL EXCEPTION','Reality.exe tried to divide by zero again.'],['UPDATE FAILED','Your computer is now emotionally unavailable.']];
+function spawn(){if(cascade||layer.children.length>=6)return;const [t,m]=popupTexts[Math.floor(Math.random()*popupTexts.length)],p=document.createElement('div');p.className='mini-popup';p.style.left=Math.max(8,Math.random()*(layer.clientWidth-260))+'px';p.style.top=Math.max(70,Math.random()*(layer.clientHeight-190))+'px';p.innerHTML=`<div class="popup-bar"><b>${esc(t)}</b><button type="button">X</button></div><p>${esc(m)}</p><button class="popup-action" type="button">OK, I GUESS</button>`;layer.append(p);p.querySelector('.popup-bar button').onclick=()=>p.remove();p.querySelector('.popup-action').onclick=()=>{p.remove();if(++okays>=10){okays=0;errorCascade()}};let drag=null;const bar=p.querySelector('.popup-bar');bar.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const r=p.getBoundingClientRect();drag=[e.clientX-r.left,e.clientY-r.top];bar.setPointerCapture(e.pointerId)};bar.onpointermove=e=>{if(drag){p.style.left=Math.max(0,Math.min(layer.clientWidth-p.offsetWidth,e.clientX-drag[0]))+'px';p.style.top=Math.max(0,Math.min(layer.clientHeight-p.offsetHeight,e.clientY-drag[1]))+'px'}};bar.onpointerup=()=>drag=null;setTimeout(()=>p.remove(),18000)}
+function errorCascade(){if(cascade)return;cascade=true;document.body.classList.add('error-cascade-active');const e=document.createElement('div');e.className='error-cascade-event';e.innerHTML='<div class="cascade-event-caption"><div><strong>WINDOWS ERROR CASCADE</strong><span>On adet OK, I GUESS onayı sistemi fazlasıyla yordu.</span></div><button class="cascade-restore" type="button">MASAÜSTÜNÜ KURTAR</button></div>';const errors=[['EXPLORER.EXE','Windows Explorer bir sorunla karşılaştı ve kapatılması gerekiyor.'],['MATRIX.EXE','Geçersiz işlem: gerçeklik adresi 0x0000CAFE.'],['BRAIN.EXE','Common sense modülü yanıt vermiyor.'],['NOTEPAD.EXE','İstenen metin bulunamadı. Sistem hayal kırıklığına uğradı.'],['WINLOGON.EXE','Kritik hata 0E: oturum fazla ciddiye alındı.'],['TASKMGR.EXE','Görev yöneticisi kendi görevini unuttu.'],['SOLITAIRE.EXE','Kartlar izinsiz tatile çıktı.'],['SYSTEM32','Bu pencereyi kapatmak yeni üç pencere oluşturabilir. Şaka.'],['REGEDIT.EXE','Kayıt defterinde 404 adet gereksiz karar bulundu.'],['KERNEL.EXE','Çekirdek, bu kadar çok Tamam düğmesini kaldıramadı.']];const r=events.getBoundingClientRect(),w=r.width<520?Math.min(226,r.width-20):270;const done=card=>{card.remove();if(!e.querySelector('.cascade-window')){e.remove();cascade=false;document.body.classList.remove('error-cascade-active');input.focus()}};errors.forEach(([t,m],i)=>{const c=document.createElement('section');c.className='cascade-window';c.style.cssText=`width:${w}px;left:${Math.max(8,Math.min(12+i*(r.width<520?15:27),r.width-w-8))}px;top:${Math.max(62,Math.min(68+i*(r.width<520?19:23),r.height-140))}px;z-index:${i+2};--cascade-delay:${i*55}ms`;c.innerHTML=`<div class="cascade-titlebar"><b>${esc(t)}</b><button class="cascade-x" type="button">×</button></div><div class="cascade-body"><span class="cascade-error-icon">!</span><p>${esc(m)}</p></div><div class="cascade-footer"><button class="cascade-ok" type="button">Tamam</button></div>`;c.querySelector('.cascade-x').onclick=()=>done(c);c.querySelector('.cascade-ok').onclick=()=>done(c);e.append(c)});e.querySelector('.cascade-restore').onclick=()=>{e.remove();cascade=false;document.body.classList.remove('error-cascade-active');input.focus()};events.append(e);say('10 kez TAMAM dedin. Windows bunu kişisel algıladı.','XP HAS STOPPED')}
+function nuke(){if(events.querySelector('.nuclear-event'))return;const e=document.createElement('div');e.className='nuclear-event';e.innerHTML='<div class="nuke-flash"></div><div class="nuke-warning"><span>WINDOWS XP SECURITY CENTER</span><b>NUCLEAR UPDATE READY</b><small>ÖNEMLİ GÜNCELLEME: DÜNYA.EXE</small></div><div class="mushroom-cloud"><i></i><span></span><b></b></div><div class="nuke-shockwave"></div><div class="nuke-caption">explorer.exe bu konuşmadan ayrıldı.</div><button class="event-dismiss" type="button">TAMAM (GEÇMİŞ OLSUN)</button>';events.append(e);document.body.classList.add('nuke-shake');e.querySelector('button').onclick=()=>{e.remove();document.body.classList.remove('nuke-shake')};say('DÜNYA.EXE yanıt vermiyor. Teknik destek: bir adet patates.','NUCLEAR UPDATE');setTimeout(()=>document.body.classList.remove('nuke-shake'),1400);setTimeout(()=>e.remove(),10500)}
+function dopamine(){const e=document.createElement('div');e.className='dopamine-event';e.innerHTML='<div class="dopamine-card"><div class="dopamine-topline">WINDOWS XP // DONANIM EKLEME SİHİRBAZI</div><div class="dopamine-syringe">💉</div><h2>DOPAMINE.EXE</h2><p>Mutluluk güncellemesi yükleniyor. Lütfen tost makinesini kapatmayın.</p><div class="dopamine-meter"><span></span></div><strong>+999 MUTLULUK PUANI (ŞÜPHELİ)</strong><small>Bu bir Windows XP shitpost simülasyonudur. Gerçek ilaç veya enjeksiyon yoktur.</small></div>';events.append(e);document.body.classList.add('dopamine-hit');say('DOPAMINE.EXE kuruldu. Yan etki: masaüstüne anlamsız kısayollar geldi.','DOPAMINE +999');setTimeout(()=>{e.remove();document.body.classList.remove('dopamine-hit')},6200)}
+function shutdown(){const s=$('#shutdownScreen'),msg=$('#shutdownMessage');s.hidden=false;document.body.classList.add('site-shutdown');say('Oturum kapatılıyor... Tarayıcı sekmesi izin verirse kapanacak.','SHUTTING DOWN');let n=3;clearInterval(timer);timer=setInterval(()=>{n--;msg.textContent=n>0?`Çekirdek ${n} saniye içinde durdurulacak.`:'Sekme kapatma isteği gönderildi. Tarayıcı engellerse oturumu yeniden başlatabilirsin.';if(n<=0){clearInterval(timer);window.close()}},1000)}
+$('#restartSession').onclick=()=>{clearInterval(timer);$('#shutdownScreen').hidden=true;document.body.classList.remove('site-shutdown');say('Oturum yeniden başlatıldı. Gerçek sistem durumunda değişiklik yapılmadı.','SESSION RESTORED');input.focus()};
+const cmds={ls:()=>say('index.html  css.css  js.js  deve.mp4  HASO.png','5 ITEMS'),dir:()=>say('index.html  css.css  js.js  deve.mp4  HASO.png','5 ITEMS'),pwd:()=>say('/home/hasan/Dosyalar','WORKING DIRECTORY'),whoami:()=>say('hasan (yetkiler: root değil, kaos seviyesi: gereksiz)','USER IDENTIFIED'),neofetch:()=>say('HASAN-OS // Kernel: 6.6-chaos // Shell: bash // RAM: 404 MB // DE: Matrix XP','SYSTEM INFO'),fastfetch:()=>say('HASAN-OS // Kernel: 6.6-chaos // Shell: bash // RAM: 404 MB // DE: Matrix XP','SYSTEM INFO'),fortune:()=>say('Kehanet: Her şeyi kontrol etmeye çalışırken, yanlışlıkla siteye yeni bir özellik ekledin.','FORTUNE COOKIE'),'ping 127.0.0.1':()=>say('PING 127.0.0.1: 64 bytes ↵ 0.03 ms\nPING 127.0.0.1: 64 bytes ↵ 0.02 ms\n4 packets transmitted, 4 received, 0% packet loss','PING // OK'),cowsay:()=>say(' __________________________\n< Matrix seni izliyor. >\n --------------------------\n        \\   ^__^\n         \\  (oo)\\_______','MOO'),'sudo make me a sandwich':()=>say('Okay. (sudo yetkisi kabul edildi, mutfak servisi simüle edildi.)','SANDWICH.EXE'),top:()=>say('HASAN-OS TASK MANAGER\nCPU 13.7% ▰▰▰▰▱▱▱▱\nRAM 404 MB / 404 MB\nCHAOS 99.9%\nreality.exe RUNNING','PROCESS MONITOR'),htop:()=>say('HASAN-OS TASK MANAGER\nCPU 13.7% ▰▰▰▰▱▱▱▱\nRAM 404 MB / 404 MB\nCHAOS 99.9%\nreality.exe RUNNING','PROCESS MONITOR'),matrix:()=>{$('#matrixCanvas').classList.toggle('matrix-overdrive');say('Matrix yağmuru yeniden yapılandırılıyor. Gerçeklik tutarlılığı: %3.','MATRIX OVERDRIVE')},'sudo launch-nuke':nuke,nuke:nuke,'detonate atom':nuke,'sudo inject-dopamine':dopamine,'inject dopamine':dopamine,dopamine:dopamine,'shutdown -h now':shutdown,poweroff:shutdown,'sudo shutdown now':shutdown,exit:shutdown,clear:()=>say('session initialized.','READY'),cls:()=>say('session initialized.','READY'),'cat readme.txt':()=>say('HASANTALHATETIK MATRIX BUILD. Bu terminal bir web simülasyonudur. Gerçek shell erişimi yoktur.','README.TXT'),'sudo rm -rf /':()=>say('PERMISSION DENIED: Bu web simülasyonu gerçek dosya sistemine erişemez.','ACCESS DENIED')};
+const openCmd=new Set(['xdg-open ~/dosyalar','cd ~/dosyalar','cd /home/hasan/dosyalar','sudo xdg-open ~/dosyalar','sudo xdg-open /home/hasan/dosyalar','explorer','explorer.exe','start dosyalar']);
+$('#terminalForm').addEventListener('submit',e=>{e.preventDefault();const raw=input.value.trim(),c=raw.replace(/\s+/g,' ').toLowerCase();if(!c)return;if(openCmd.has(c))openFiles();else if(c.startsWith('sudo apt install'))say('Paket yöneticisi: gerçek yazılım yüklemesi devre dışı. Sahte paket deposu bulunamadı.','APT // 404');else if(cmds[c])cmds[c]();else say(`bash: ${raw}: komut bulunamadı.`,'COMMAND NOT FOUND');input.value=''});
+const canvas=$('#matrixCanvas');if(canvas){const ctx=canvas.getContext('2d'),glyphs='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789#$%&*+-<>ABCDEFGHIJKLMNOPQRSTUVWXYZ',font=18;let drops=[],w=0,h=0,dpr=1;function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);drops=Array.from({length:Math.ceil(w/font)},()=>Math.random()*(h/font))}function draw(){ctx.fillStyle='rgba(0,0,0,.075)';ctx.fillRect(0,0,w,h);ctx.font=font+'px monospace';for(let i=0;i<drops.length;i++){ctx.fillStyle=Math.random()>.97?'#d7ffb8':'#39ff14';ctx.fillText(glyphs[Math.floor(Math.random()*glyphs.length)],i*font,drops[i]*font);if(drops[i]*font>h&&Math.random()>.975)drops[i]=0;drops[i]+=.72+Math.random()*.42}}resize();addEventListener('resize',resize,{passive:true});setInterval(draw,45)}
+const video=$('.background-video');if(video){video.muted=true;const play=()=>video.play().catch(()=>{});play();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')play()})}document.querySelectorAll('.window-close').forEach(b=>b.addEventListener('click',()=>b.closest('.old-window')?.remove()));setTimeout(()=>{spawn();setTimeout(spawn,900);setTimeout(spawn,1900)},700);setInterval(()=>{if(document.visibilityState==='visible')spawn()},5200);
+})();
